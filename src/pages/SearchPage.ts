@@ -6,10 +6,11 @@ export class SearchPage {
   private wrapper: PlaywrightWrapper;
   private assert: Assert;
 
-  // Locators for elements on the Shopify store based on provided HTML
-  private searchInput = "#search-field"; // The search text box
-  private searchSubmit = "#search-submit"; // The search submit button or icon
-  private searchResults = ".product-grid h3"; // Product title inside the search results grid
+  private searchInput = "#search-field"; 
+  private searchSubmit = "#search-submit"; 
+  private searchResults = ".product-grid h3"; 
+  private noResultsMessage = "#keyword"; 
+  private emptySearchMessage = "#page-content p"; 
 
   constructor(page: Page) {
     this.wrapper = new PlaywrightWrapper(page);
@@ -37,5 +38,14 @@ export class SearchPage {
     
     // Assert that the array contains the product name
     await this.assert.assertArrayContains(products, productName);
+  }
+
+  async verifyNoResultsFound(productName: string) {
+    // Assert that the #keyword div contains the expected "No results found" text
+    await this.assert.assertTextContains(this.noResultsMessage, `No results found for ${productName}`);
+  }
+
+  async verifyEmptySearchMessage() {
+    await this.assert.assertTextContains(this.emptySearchMessage, "No search performed.");
   }
 }

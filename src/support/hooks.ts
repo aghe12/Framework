@@ -85,7 +85,7 @@ Before(async function ({ pickle }) {
           value = value?.[k];
         }
         // If value is an array, take the first element
-        return Array.isArray(value) ? value[0] : value || `<${key}>`;
+        return Array.isArray(value) ? value[0] : (value !== undefined ? value : `<${key}>`);
       });
       // console.log(`After >> Step ${index + 1}: ${step.argument}  ${step.type} ${step.text}`);
     });
